@@ -32,14 +32,12 @@ public class RegistroUsuarioService {
         IdentificacionEcuadorValidator.validar(dto.tipoIdentificacion(), dto.cedula());
 
         // 2. Validar duplicados en BD
-        /*
-        if (usuarioRepository.existsByCedula(dto.cedula())) {
+        if (usuarioRepository.existsByUsuarioCedula(dto.cedula())) {
             throw new IllegalArgumentException("El número de identificación ya se encuentra registrado.");
         }
-        if (usuarioRepository.existsByEmail(dto.email().toLowerCase())) {
+        if (usuarioRepository.existsByUsuarioEmail(dto.email().toLowerCase())) {
             throw new IllegalArgumentException("El correo electrónico ya está registrado.");
         }
-        */
 
         // 3. Generar códigos usando el utilitario
         String claveTemporal = CodigoGeneratorUtil.generarClaveTemporal(8);
