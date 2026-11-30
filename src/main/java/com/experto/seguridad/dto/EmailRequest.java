@@ -1,5 +1,6 @@
 package com.experto.seguridad.dto;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import lombok.Builder;
@@ -21,6 +22,8 @@ public class EmailRequest {
     private final String destinatario;
 
     private final List<@Email String> copias; // CC opcional
+
+    private final List<@Valid EmailAttachment> adjuntos; // Adjuntos opcionales
 
     @Builder.Default
     private final Map<String, String> parametros = Collections.emptyMap();

@@ -1,5 +1,6 @@
 package com.experto.seguridad.service;
 
+import com.experto.seguridad.dto.EmailRequest;
 import com.experto.seguridad.dto.UsuarioRegistroDto;
 import com.experto.seguridad.enums.Estado;
 import com.experto.seguridad.enums.TipoUsuario;
@@ -12,18 +13,23 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.time.LocalDate;
+import java.time.Year;
 import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.Map;
 
 @Service
 public class RegistroUsuarioService {
 
     private final PasswordEncoder passwordEncoder;
     private final UsuarioRepository usuarioRepository;
+    private final EmailService emailService;
 
-    public RegistroUsuarioService(/* UsuarioRepository usuarioRepository, */ PasswordEncoder passwordEncoder, UsuarioRepository usuarioRepository) {
+    public RegistroUsuarioService(PasswordEncoder passwordEncoder, UsuarioRepository usuarioRepository, EmailService emailService) {
         // this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
         this.usuarioRepository = usuarioRepository;
+        this.emailService = emailService;
     }
 
     @Transactional
@@ -60,8 +66,26 @@ public class RegistroUsuarioService {
 
         usuarioRepository.save(usuario);
 
+        // 5. Enviar la notificación del evento después de guardar el usuario.
+        // Preparar parámetros del correo de bienvenida
+        Map<String, String> parametros = Map.of(
+                "nombre.usuario", usuario.getUsuarioNombre(),
+                "usuario.login", usuario.getUsuarioUsername(),
+                "fecha.expiracion", usuario.getFechaCaducaPasword()
+                        .format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")),
+                "url.acceso", "http://localhost:8080",
+                "anio.actual", String.valueOf(Year.now().getValue())
+        );
 
-        // 5. Enviar notificación por correo con claveTemporal y codigoVerificacion
+// Construir solicitud de correo
+        EmailRequest emailRequest = EmailRequest.builder()
+                .codigoEvento("BIENVENIDA_USUARIO")
+                .destinatario(usuario.getUsuarioEmail())
+                .parametros(parametros)
+                .build();
+
+// Enviar notificación
+        emailService.enviarCorreoEvento(emailRequest);
     }
 
 

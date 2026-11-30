@@ -2,6 +2,7 @@ package com.experto.seguridad.service;
 
 
 import com.experto.seguridad.dto.EmailRequest;
+import com.experto.seguridad.dto.EmailAttachment;
 import com.experto.seguridad.model.EmailEvento;
 import com.experto.seguridad.repository.EmailEventoRepository;
 import jakarta.mail.MessagingException;
@@ -10,6 +11,7 @@ import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.ByteArrayResource;
 import org.springframework.mail.MailException;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
@@ -34,7 +36,7 @@ public class EmailService {
     private final JavaMailSender mailSender;
     private final EmailEventoRepository emailEventoRepository;
 
-    @Value("${spring.mail.username}")
+    @Value("${spring.mail.from}")
     private String defaultRemitente;
 
     private static final String ESTADO_ACTIVO = "A";
@@ -85,6 +87,16 @@ public class EmailService {
                 helper.setCc(ccArray);
             }
 
+            if (request.getAdjuntos() != null) {
+                for (EmailAttachment adjunto : request.getAdjuntos()) {
+                    helper.addAttachment(
+                            sanitizarCabecera(adjunto.nombre()),
+                            new ByteArrayResource(adjunto.contenido()),
+                            sanitizarCabecera(adjunto.tipoContenido())
+                    );
+                }
+            }
+
             mailSender.send(mimeMessage);
             log.info("Correo enviado exitosamente. Evento: [{}], Destinatario: [{}]",
                     request.getCodigoEvento(), enmascararCorreo(request.getDestinatario()));
@@ -95,6 +107,20 @@ public class EmailService {
             // Aquí podrías guardar en una tabla de auditoría/reintentos si tu negocio lo exige
         }
     }
+
+    /* Ejemplo de envío con varias copias y adjuntos:
+    EmailRequest request = EmailRequest.builder()
+            .codigoEvento("ACUSE_RECIBO_RESU")
+            .destinatario("destinatario@ejemplo.com")
+            .copias(java.util.List.of("copia1@ejemplo.com", "copia2@ejemplo.com"))
+            .adjuntos(java.util.List.of(
+                    new EmailAttachment("acuse.pdf", "application/pdf", contenidoPdf),
+                    new EmailAttachment("resumen.txt", "text/plain", contenidoTexto)
+            ))
+            .parametros(java.util.Map.of("nombre.usuario", "Nombre"))
+            .build();
+    emailService.enviarCorreoEvento(request);
+    */
 
     /**
      * Reemplaza los placeholders #{clave} escapando caracteres HTML para prevenir XSS/HTML Injection.
