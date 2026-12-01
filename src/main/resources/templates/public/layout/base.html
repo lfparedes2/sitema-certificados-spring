@@ -31,7 +31,7 @@
 
 <div class="h-[75px]"></div>
 
-<main class="flex-grow w-full flex flex-col justify-center items-center px-4 animate__animated animate__fadeIn animate__repeat-1">
+<main class="flex-grow w-full flex flex-col justify-center items-center px-4">
     <th:block th:replace="${contenido}"></th:block>
 </main>
 
@@ -42,7 +42,6 @@
 <!-- Puente de datos entre Thymeleaf y main.js -->
 <script th:if="${alertaNotificacion != null}" th:inline="javascript">
     const alerta = /*[[${alertaNotificacion}]]*/ {};
-
     Swal.fire({
         icon: alerta.tipo,
         title: alerta.titulo,

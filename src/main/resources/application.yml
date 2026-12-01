@@ -9,6 +9,8 @@ server:
         same-site: "strict"
 
 spring:
+  profiles:
+    active: dev
   config:
     import:
       - "optional:file:./config/application-secrets.properties"
@@ -47,17 +49,21 @@ spring:
         highlight_sql: true
   mail:
     host: ${MAIL_URL}
-    port: 587
+    port: ${MAIL_PORT}
     username: ${MAIL_USER}
     password: ${MAIL_PASSWORD}
     from: ${MAIL_FROM}
     properties:
       mail:
+        debug: false
         smtp:
           auth: true
-          starttls:
+          ssl:
             enable: true
-            required: true
+            trust: "*" # Evita errores si el certificado interno es autofirmado
+          starttls:
+            enable: false
+          #            required: true
           connectiontimeout: 5000
           timeout: 5000
           writetimeout: 5000

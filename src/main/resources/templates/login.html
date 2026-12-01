@@ -21,17 +21,18 @@
             this.classList.remove('animate__animated', 'animate__pulse', 'animate__fast');
         }">
         <form th:action="@{/auth/login}" method="POST" class="space-y-6" data-validar id="loginForm">
-            <!-- Encabezado -->
+            <!-- Encabezado con emblema circular continuo -->
             <div class="text-center mb-4">
-                <!-- CÍRCULO EXTERNO: Espaciado inferior reducido a mb-2 -->
-                <div class="mx-auto mb-2 flex items-center justify-center h-20 w-20 rounded-full bg-white/5 backdrop-blur-md border-2 border-white/40 shadow-lg p-1.5">
-                    <!-- CÍRCULO INTERNO -->
-                    <div class="h-full w-full rounded-full bg-white/10 border border-white/20 flex items-center justify-center overflow-hidden">
-                        <img th:src="@{/images/law.webp}" alt="Logo Ley"
-                             class="max-h-[60%] max-w-[60%] object-contain"/>
-                    </div>
+                <!-- CÍRCULO EXTERNO GLASSMORPHISM -->
+                <div class="mx-auto mb-3 h-28 w-28 overflow-hidden rounded-full
+                            border-2 border-white/70 bg-white/30 p-1
+                            shadow-lg backdrop-blur-md">
+                    <img th:src="@{/images/law3.webp}"
+                         alt="Logo Ley"
+                         class="h-full w-full scale-125 rounded-full object-cover object-center"/>
                 </div>
-                <h2 class="text-3xl font-black tracking-tight text-slate-900 mb-2">Iniciar Sesión</h2>
+
+                <h2 class="text-3xl font-black tracking-tight text-slate-900 mb-1.5">Iniciar Sesión</h2>
                 <p class="text-sm text-slate-500">Ingresa tus credenciales corporativas</p>
             </div>
 

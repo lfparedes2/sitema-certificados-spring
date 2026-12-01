@@ -5,7 +5,7 @@ import java.security.SecureRandom;
 public final class CodigoGeneratorUtil {
 
     private static final SecureRandom RANDOM = new SecureRandom();
-    private static final String ALFANUMERICO = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789";
+    private static final String ALFANUMERICO = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz123456789";
 
     private CodigoGeneratorUtil() {
     }

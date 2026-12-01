@@ -1,4 +1,26 @@
+/**
+ * =========================================================================
+ * VISUALIZAR PASSWORD
+ * =========================================================================
+ */
+document.addEventListener('DOMContentLoaded', () => {
+    const togglePassword = document.getElementById('togglePassword');
+    const passwordInput = document.getElementById('password');
+    const eyeOpen = document.getElementById('eye-open');
+    const eyeClosed = document.getElementById('eye-closed');
 
+    if (togglePassword && passwordInput) {
+      togglePassword.addEventListener('click', () => {
+        // Alternar el atributo type entre 'password' y 'text'
+        const isPassword = passwordInput.getAttribute('type') === 'password';
+        passwordInput.setAttribute('type', isPassword ? 'text' : 'password');
+
+        // Alternar la visibilidad de los iconos SVG
+        eyeOpen.classList.toggle('hidden');
+        eyeClosed.classList.toggle('hidden');
+      });
+    }
+  });
 
 /**
  * =========================================================================

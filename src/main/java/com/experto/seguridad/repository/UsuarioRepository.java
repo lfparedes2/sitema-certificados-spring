@@ -14,5 +14,7 @@ public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 
     boolean existsByUsuarioCedula(String usuarioCedula);
 
+    Optional<Usuario> findByUsuarioUsernameAndUsuarioEmailIgnoreCase(String usuarioUsername, String usuarioEmail);
+
 
 }
