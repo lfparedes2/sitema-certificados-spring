@@ -1,8 +1,8 @@
 package com.experto.seguridad.service;
 
 
-import com.experto.seguridad.dto.EmailRequest;
 import com.experto.seguridad.dto.EmailAttachment;
+import com.experto.seguridad.dto.EmailRequest;
 import com.experto.seguridad.model.EmailEvento;
 import com.experto.seguridad.repository.EmailEventoRepository;
 import jakarta.mail.MessagingException;
@@ -89,11 +89,16 @@ public class EmailService {
 
             if (request.getAdjuntos() != null) {
                 for (EmailAttachment adjunto : request.getAdjuntos()) {
-                    helper.addAttachment(
-                            sanitizarCabecera(adjunto.nombre()),
-                            new ByteArrayResource(adjunto.contenido()),
-                            sanitizarCabecera(adjunto.tipoContenido())
-                    );
+                    if (adjunto != null
+                            && adjunto.contenido() != null
+                            && adjunto.nombre() != null
+                            && adjunto.tipoContenido() != null) {
+                        helper.addAttachment(
+                                sanitizarCabecera(adjunto.nombre()),
+                                new ByteArrayResource(adjunto.contenido()),
+                                sanitizarCabecera(adjunto.tipoContenido())
+                        );
+                    }
                 }
             }
 

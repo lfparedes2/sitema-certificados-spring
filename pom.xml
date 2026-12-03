@@ -1,21 +1,22 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+<project xmlns="http://apache.org">
     <modelVersion>4.0.0</modelVersion>
     <parent>
         <groupId>org.springframework.boot</groupId>
         <artifactId>spring-boot-starter-parent</artifactId>
-        <version>3.4.0</version>
+        <version>4.2.0</version>
         <relativePath/>
     </parent>
     <groupId>com.experto</groupId>
     <artifactId>seguridad</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>seguridad</name>
-    <description>Modulo de Seguridad Corporativa OWASP - Java 21 &amp; Spring Boot 3</description>
+    <description>Modulo de Seguridad Corporativa OWASP - Java 25 &amp; Spring Boot 4</description>
 
     <properties>
-        <java.version>21</java.version>
+        <java.version>25</java.version>
+        <tomcat.version>11.0.29</tomcat.version>
+        <postgresql.version>42.7.15</postgresql.version>
     </properties>
 
     <dependencies>
@@ -57,24 +58,15 @@
             <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-mail</artifactId>
         </dependency>
-        <dependency>
-            <groupId>com.fasterxml.jackson.datatype</groupId>
-            <artifactId>jackson-datatype-jsr310</artifactId>
-        </dependency>
 
         <!-- HTMX interno -->
         <dependency>
             <groupId>org.webjars.npm</groupId>
             <artifactId>htmx.org</artifactId>
-            <version>2.0.4</version>
+            <version>2.0.11</version>
         </dependency>
 
         <!-- Flowbite interno (para modales, dropdowns, etc.) -->
-        <!--<dependency>
-            <groupId>org.webjars.npm</groupId>
-            <artifactId>flowbite</artifactId>
-            <version>2.5.2</version>
-        </dependency>-->
         <dependency>
             <groupId>org.webjars.npm</groupId>
             <artifactId>flowbite</artifactId>
@@ -86,7 +78,6 @@
                 </exclusion>
             </exclusions>
         </dependency>
-
     </dependencies>
 
     <build>
@@ -99,33 +90,6 @@
             </resource>
         </resources>
         <plugins>
-            <!-- Compilación automática de Tailwind v4 usando el ejecutable local -->
-            <!--<plugin>
-                <groupId>org.codehaus.mojo</groupId>
-                <artifactId>exec-maven-plugin</artifactId>
-                <version>3.1.1</version>
-                <executions>
-                    <execution>
-                        <id>compile-tailwind</id>
-                        <phase>generate-resources</phase>
-                        <goals>
-                            <goal>exec</goal>
-                        </goals>
-                        <configuration>
-                            &lt;!&ndash; Llama al binario que colocaste en la raíz de tu proyecto &ndash;&gt;
-                            <executable>${project.basedir}/node_modules/.bin/tailwindcss.cmd</executable>
-                            <arguments>
-                                <argument>-i</argument>
-                                <argument>${project.basedir}/src/main/resources/frontend/input.css</argument>
-                                <argument>-o</argument>
-                                <argument>${project.basedir}/src/main/resources/static/css/output.css</argument>
-                                <argument>&#45;&#45;minify</argument>
-                            </arguments>
-                        </configuration>
-                    </execution>
-                </executions>
-            </plugin>-->
-
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>

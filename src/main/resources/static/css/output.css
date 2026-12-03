@@ -52,9 +52,13 @@
     --color-emerald-700: oklch(50.8% 0.118 165.612);
     --color-emerald-800: oklch(43.2% 0.095 166.913);
     --color-emerald-900: oklch(37.8% 0.077 168.94);
+    --color-cyan-100: oklch(95.6% 0.045 203.388);
+    --color-cyan-200: oklch(91.7% 0.08 205.041);
     --color-cyan-400: oklch(78.9% 0.154 211.53);
     --color-cyan-500: oklch(71.5% 0.143 215.221);
     --color-cyan-600: oklch(60.9% 0.126 221.723);
+    --color-cyan-700: oklch(52% 0.105 223.128);
+    --color-cyan-800: oklch(45% 0.085 224.283);
     --color-sky-100: oklch(95.1% 0.026 236.824);
     --color-sky-300: oklch(82.8% 0.111 230.318);
     --color-blue-50: oklch(97% 0.014 254.604);
@@ -3943,6 +3947,12 @@
     .group-hover\:text-cyan-500:is(:where(.group):hover *) {
       color: var(--color-cyan-500);
     }
+    .group-hover\:text-cyan-600:is(:where(.group):hover *) {
+      color: var(--color-cyan-600);
+    }
+    .group-hover\:text-cyan-700:is(:where(.group):hover *) {
+      color: var(--color-cyan-700);
+    }
     .group-hover\:text-emerald-400:is(:where(.group):hover *) {
       color: var(--color-emerald-400);
     }
@@ -4278,6 +4288,25 @@
     .hover\:bg-blue-800:hover {
       background-color: var(--color-blue-800);
     }
+    .hover\:bg-cyan-100:hover {
+      background-color: var(--color-cyan-100);
+    }
+    .hover\:bg-cyan-100\/70:hover {
+      background-color: color-mix(in srgb, oklch(95.6% 0.045 203.388) 70%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-cyan-100\/70:hover {
+        background-color: color-mix(in oklab, var(--color-cyan-100) 70%, transparent);
+      }
+    }
+    .hover\:bg-cyan-200\/70:hover {
+      background-color: color-mix(in srgb, oklch(91.7% 0.08 205.041) 70%, transparent);
+    }
+    @supports (color: color-mix(in lab, red, red)) {
+      .hover\:bg-cyan-200\/70:hover {
+        background-color: color-mix(in oklab, var(--color-cyan-200) 70%, transparent);
+      }
+    }
     .hover\:bg-emerald-700:hover {
       background-color: var(--color-emerald-700);
     }
@@ -4458,6 +4487,12 @@
     }
     .hover\:text-cyan-600:hover {
       color: var(--color-cyan-600);
+    }
+    .hover\:text-cyan-700:hover {
+      color: var(--color-cyan-700);
+    }
+    .hover\:text-cyan-800:hover {
+      color: var(--color-cyan-800);
     }
     .hover\:text-emerald-600:hover {
       color: var(--color-emerald-600);
@@ -4811,6 +4846,13 @@
   .focus\:ring-inset:focus {
     --tw-ring-inset: inset;
   }
+  .focus-visible\:ring-2:focus-visible {
+    --tw-ring-shadow: var(--tw-ring-inset,) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color, currentcolor);
+    box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  }
+  .focus-visible\:ring-cyan-500:focus-visible {
+    --tw-ring-color: var(--color-cyan-500);
+  }
   .focus-visible\:outline:focus-visible {
     outline-style: var(--tw-outline-style);
     outline-width: 1px;
@@ -4824,6 +4866,10 @@
   }
   .focus-visible\:outline-indigo-600:focus-visible {
     outline-color: var(--color-indigo-600);
+  }
+  .focus-visible\:outline-none:focus-visible {
+    --tw-outline-style: none;
+    outline-style: none;
   }
   .active\:scale-95:active {
     --tw-scale-x: 95%;
@@ -5087,8 +5133,15 @@
     .md\:flex-row {
       flex-direction: row;
     }
+    .md\:items-center {
+      align-items: center;
+    }
     .md\:gap-1\.5 {
       gap: calc(var(--spacing) * 1.5);
+    }
+    .md\:border-0 {
+      border-style: var(--tw-border-style);
+      border-width: 0px;
     }
     .md\:border-t-0 {
       border-top-style: var(--tw-border-style);
