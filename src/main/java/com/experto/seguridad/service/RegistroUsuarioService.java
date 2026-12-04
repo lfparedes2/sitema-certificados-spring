@@ -4,6 +4,7 @@ import com.experto.seguridad.dto.EmailRequest;
 import com.experto.seguridad.dto.RecuperarPasswordDto;
 import com.experto.seguridad.dto.UsuarioRegistroDto;
 import com.experto.seguridad.enums.Estado;
+import com.experto.seguridad.enums.MailEvento;
 import com.experto.seguridad.enums.TipoUsuario;
 import com.experto.seguridad.model.Usuario;
 import com.experto.seguridad.repository.UsuarioRepository;
@@ -22,14 +23,13 @@ import java.util.Map;
 @Service
 public class RegistroUsuarioService {
 
-    private static final String URL_SISTEMA = "http://localhost:8080";
+    private static final String URL_APP = "http://localhost:8080";
     private final PasswordEncoder passwordEncoder;
     private final UsuarioRepository usuarioRepository;
     private final EmailService emailService;
 
 
     public RegistroUsuarioService(PasswordEncoder passwordEncoder, UsuarioRepository usuarioRepository, EmailService emailService) {
-        // this.usuarioRepository = usuarioRepository;
         this.passwordEncoder = passwordEncoder;
         this.usuarioRepository = usuarioRepository;
         this.emailService = emailService;
@@ -77,13 +77,13 @@ public class RegistroUsuarioService {
                 "usuario.clave.temporal", claveTemporal,
                 "fecha.expiracion", usuario.getFechaCaducaPasword()
                         .format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")),
-                "url.acceso", URL_SISTEMA,
+                "url.acceso", URL_APP,
                 "anio.actual", String.valueOf(Year.now().getValue())
         );
 
 // Construir solicitud de correo
         EmailRequest emailRequest = EmailRequest.builder()
-                .codigoEvento("EVEN_REGISTRO_USUARIO")
+                .codigoEvento(MailEvento.EVEN_REGISTRO_USUARIO.toString())
                 .destinatario(usuario.getUsuarioEmail())
                 .parametros(parametros)
                 .build();
@@ -126,15 +126,37 @@ public class RegistroUsuarioService {
                 "usuario.clave.temporal", passwordTemporal,
                 "fecha.expiracion", usuario.getFechaCaducaPasword()
                         .format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm")),
-                "url.acceso", URL_SISTEMA,
+                "url.acceso", URL_APP,
                 "anio.actual", String.valueOf(Year.now().getValue())
         );
         // 5. Enviar correo electrónico con la contraseña temporal
         EmailRequest emailRequest = EmailRequest.builder()
-                .codigoEvento("EVEN_RECUPERACION_CONTRA")
+                .codigoEvento(MailEvento.EVEN_RECUPERACION_CONTRA.toString())
                 .destinatario(usuario.getUsuarioEmail())
                 .parametros(parametros)
                 .build();
+        emailService.enviarCorreoEvento(emailRequest);
+    }
+
+    public void enviarCodigoVerificacion2fa(String username, String codigoVerificacion) {
+        Usuario usuario = usuarioRepository.findByUsuarioUsername(username)
+                .orElseThrow(() -> new IllegalArgumentException(
+                        "No se encontró el usuario para enviar el código de verificación."
+                ));
+
+        Map<String, String> parametros = Map.of(
+                "nombre.usuario", usuario.getUsuarioNombre(),
+                "codigo.verificacion", codigoVerificacion,
+                "tiempo.expiracion", "5 minutos",
+                "anio.actual", String.valueOf(Year.now().getValue())
+        );
+
+        EmailRequest emailRequest = EmailRequest.builder()
+                .codigoEvento(MailEvento.EVEN_CODIGO_VERIFICACION.toString())
+                .destinatario(usuario.getUsuarioEmail())
+                .parametros(parametros)
+                .build();
+
         emailService.enviarCorreoEvento(emailRequest);
     }
 }

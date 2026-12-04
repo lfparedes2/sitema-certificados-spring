@@ -1,4 +1,5 @@
-
+EVEN_REGISTRO_USUARIO
+-----------------------------------------------------------------------
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -229,4 +230,327 @@
 
 </body>
 </html>
+
+
+
+----------------------------------------------------------------------------------
+EVEN_RECUPERACION_CONTRA
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperación de Contraseña</title>
+</head>
+
+<body style="margin:0; padding:0; background-color:#f1f5f9;
+             font-family:Arial,Helvetica,sans-serif;">
+
+<table width="100%" cellpadding="0" cellspacing="0" border="0"
+       style="background-color:#f1f5f9; padding:30px 10px;">
+    <tr>
+        <td align="center">
+
+            <table width="600" cellpadding="0" cellspacing="0"
+                   border="0"
+                   style="max-width:600px; width:100%;
+                          background-color:#ffffff;
+                          border-radius:10px; overflow:hidden;">
+
+                <!-- ENCABEZADO -->
+                <tr>
+                    <td style="background-color:#163b67;
+                               padding:28px 30px; color:#ffffff;">
+
+                        <h2 style="margin:0; font-size:20px;
+                                   letter-spacing:0.5px;">
+                            SISTEMA DE SEGURIDAD CORPORATIVA
+                        </h2>
+
+                        <p style="margin:8px 0 0; color:#dce8f5;
+                                  font-size:13px;">
+                            Plataforma institucional
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- CONTENIDO PRINCIPAL -->
+                <tr>
+                    <td style="padding:35px 30px; color:#334155;">
+
+                        <h1 style="margin:0 0 12px;
+                                   color:#163b67; font-size:25px;
+                                   text-align:center;">
+                            Recuperación de contraseña
+                        </h1>
+
+                        <p style="text-align:center;
+                                  color:#64748b; font-size:14px;
+                                  margin-bottom:30px;">
+                            Se ha generado una nueva contraseña temporal para tu cuenta.
+                        </p>
+
+                        <p style="font-size:15px; line-height:1.7;">
+                            Estimado/a
+                            <strong>#{nombre.usuario}</strong>:
+                        </p>
+
+                        <p style="font-size:14px; line-height:1.8;">
+                            Hemos procesado tu solicitud de restablecimiento de clave en el
+                            Sistema de Seguridad Corporativa. Tu contraseña anterior ha sido
+                            reemplazada por una nueva credencial temporal.
+                        </p>
+
+                        <!-- CREDENCIAL TEMPORAL -->
+                        <table width="100%" cellpadding="0"
+                               cellspacing="0" border="0"
+                               style="background-color:#f1f6fc;
+                                      border:1px solid #dbe5f0;
+                                      border-radius:8px;
+                                      margin:25px 0;">
+
+                            <tr>
+                                <td style="padding:22px; text-align:center;">
+
+                                    <h3 style="margin:0 0 14px;
+                                               color:#163b67;
+                                               font-size:14px;
+                                               text-transform:uppercase;
+                                               letter-spacing:0.5px;">
+                                        Nueva contraseña temporal
+                                    </h3>
+
+                                    <p style="margin:0 0 14px;
+                                              color:#0f172a;
+                                              font-size:22px;
+                                              font-weight:bold;
+                                              letter-spacing:2px;
+                                              background-color:#ffffff;
+                                              border:1px dashed #94a3b8;
+                                              border-radius:6px;
+                                              padding:12px;">
+                                        #{usuario.clave.temporal}
+                                    </p>
+
+                                    <p style="margin:0;
+                                              color:#64748b;
+                                              font-size:12px;">
+                                        Vigencia hasta:
+                                        <strong>#{fecha.expiracion}</strong>
+                                    </p>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- RECOMENDACIÓN DE SEGURIDAD -->
+                        <table width="100%" cellpadding="0"
+                               cellspacing="0" border="0"
+                               style="background-color:#eaf5ef;
+                                      border-left:4px solid #16865b;
+                                      margin:20px 0;">
+
+                            <tr>
+                                <td style="padding:16px;">
+
+                                    <strong style="color:#166534;
+                                                   font-size:14px;">
+                                        Recomendación de seguridad
+                                    </strong>
+
+                                    <p style="margin:8px 0 0;
+                                              color:#315b46;
+                                              font-size:13px;
+                                              line-height:1.7;">
+                                        Por seguridad, ingresa a la plataforma con esta
+                                        contraseña temporal y cámbiala inmediatamente
+                                        por una contraseña personal segura.
+                                    </p>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                        <!-- ACCESO A LA PLATAFORMA -->
+                        <table width="100%" cellpadding="0"
+                               cellspacing="0" border="0"
+                               style="margin:30px 0;">
+
+                            <tr>
+                                <td align="center"
+                                    style="background-color:#163b67;
+                                           border-radius:6px;">
+
+                                    <a href="#{url.acceso}"
+                                       style="display:block;
+                                              padding:16px;
+                                              color:#ffffff;
+                                              text-decoration:none;
+                                              font-size:14px;
+                                              font-weight:bold;">
+                                        INGRESAR A LA PLATAFORMA
+                                    </a>
+
+                                </td>
+                            </tr>
+                        </table>
+
+                        <p style="font-size:13px;
+                                  color:#64748b;
+                                  line-height:1.7;">
+                            Si no solicitaste el restablecimiento de tu contraseña,
+                            por favor comunícate de inmediato con el administrador
+                            del sistema para resguardar tu cuenta.
+                        </p>
+
+                    </td>
+                </tr>
+
+                <!-- PIE DE CORREO -->
+                <tr>
+                    <td style="background-color:#f8fafc;
+                               border-top:1px solid #e2e8f0;
+                               padding:22px 30px;
+                               text-align:center;">
+
+                        <p style="margin:0 0 8px;
+                                  color:#64748b;
+                                  font-size:12px;">
+                            <strong>
+                                Sistema de Seguridad Corporativa
+                            </strong>
+                        </p>
+
+                        <p style="margin:0;
+                                  color:#94a3b8;
+                                  font-size:11px;">
+                            Este es un mensaje automático.
+                            Por favor, no respondas a este correo.
+                        </p>
+
+                        <p style="margin:12px 0 0;
+                                  color:#94a3b8;
+                                  font-size:11px;">
+                            © #{anio.actual} - Todos los derechos reservados.
+                        </p>
+
+                    </td>
+                </tr>
+
+            </table>
+
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>
+
+
+EVEN_CODIGO_VERIFICACION
+----------------------------------------------------------------
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Código de Verificación - Doble Factor</title>
+</head>
+<body style="margin:0; padding:0; background-color:#f1f5f9; font-family:Arial,Helvetica,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f1f5f9; padding:30px 10px;">
+    <tr>
+      <td align="center">
+        <table width="600" cellpadding="0" cellspacing="0" border="0" style="max-width:600px; width:100%; background-color:#ffffff; border-radius:10px; overflow:hidden;">
+
+          <!-- ENCABEZADO -->
+          <tr>
+            <td style="background-color:#163b67; padding:28px 30px; color:#ffffff;">
+              <h2 style="margin:0; font-size:20px; letter-spacing:0.5px;">
+                SISTEMA DE SEGURIDAD CORPORATIVA
+              </h2>
+              <p style="margin:8px 0 0; color:#dce8f5; font-size:13px;">
+                Plataforma institucional
+              </p>
+            </td>
+          </tr>
+
+          <!-- CONTENIDO PRINCIPAL -->
+          <tr>
+            <td style="padding:35px 30px; color:#334155;">
+              <h1 style="margin:0 0 12px; color:#163b67; font-size:25px; text-align:center;">
+                Verificación en dos pasos
+              </h1>
+              <p style="text-align:center; color:#64748b; font-size:14px; margin-bottom:30px;">
+                Usa el siguiente código para completar tu inicio de sesión.
+              </p>
+
+              <p style="font-size:15px; line-height:1.7;">
+                Estimado/a <strong>#{nombre.usuario}</strong>:
+              </p>
+              <p style="font-size:14px; line-height:1.8;">
+                Hemos detectado un intento de acceso a tu cuenta en el Sistema de Seguridad Corporativa. Para confirmar tu identidad e ingresar de forma segura, introduce el siguiente código de verificación:
+              </p>
+
+              <!-- CÓDIGO DE VERIFICACIÓN -->
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f1f6fc; border:1px solid #dbe5f0; border-radius:8px; margin:25px 0;">
+                <tr>
+                  <td style="padding:22px; text-align:center;">
+                    <h3 style="margin:0 0 14px; color:#163b67; font-size:14px; text-transform:uppercase; letter-spacing:0.5px;">
+                      Código de acceso único
+                    </h3>
+                    <p style="margin:0 0 14px; color:#0f172a; font-size:26px; font-weight:bold; letter-spacing:6px; background-color:#ffffff; border:1px dashed #94a3b8; border-radius:6px; padding:14px;">
+                      #{codigo.verificacion}
+                    </p>
+                    <p style="margin:0; color:#64748b; font-size:12px;">
+                      Este código expirará en <strong>#{tiempo.expiracion}</strong>.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <!-- RECOMENDACIÓN DE SEGURIDAD -->
+              <table width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#eaf5ef; border-left:4px solid #16865b; margin:20px 0;">
+                <tr>
+                  <td style="padding:16px;">
+                    <strong style="color:#166534; font-size:14px;">
+                      Recomendación de seguridad
+                    </strong>
+                    <p style="margin:8px 0 0; color:#315b46; font-size:13px; line-height:1.7;">
+                      Por tu seguridad, nunca compartas este código con terceros. El equipo de soporte técnico jamás te solicitará esta clave por correo, llamada o mensaje.
+                    </p>
+                  </td>
+                </tr>
+              </table>
+
+              <p style="font-size:13px; color:#64748b; line-height:1.7; margin-top:25px;">
+                Si no intentaste iniciar sesión recientemente, te recomendamos cambiar tu contraseña y comunicarte de inmediato con el administrador del sistema.
+              </p>
+            </td>
+          </tr>
+
+          <!-- PIE DE CORREO -->
+          <tr>
+            <td style="background-color:#f8fafc; border-top:1px solid #e2e8f0; padding:22px 30px; text-align:center;">
+              <p style="margin:0 0 8px; color:#64748b; font-size:12px;">
+                <strong>Sistema de Seguridad Corporativa</strong>
+              </p>
+              <p style="margin:0; color:#94a3b8; font-size:11px;">
+                Este es un mensaje automático. Por favor, no respondas a este correo.
+              </p>
+              <p style="margin:12px 0 0; color:#94a3b8; font-size:11px;">
+                © #{anio.actual} - Todos los derechos reservados.
+              </p>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+
 
