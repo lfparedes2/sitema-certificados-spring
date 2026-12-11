@@ -83,7 +83,7 @@ seguridad:
     validar-caducidad: true
   2fa:
     # Cambia a 'false' para deshabilitar el código de 4 dígitos
-    habilitado: false
+    habilitado: true
 
 google:
   recaptcha:
