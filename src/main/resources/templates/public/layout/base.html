@@ -36,7 +36,9 @@
 </main>
 
 <footer class="w-full bg-white/90 backdrop-blur-sm border-t border-gray-200 mt-auto py-4 px-6 text-center text-xs text-gray-500 font-medium">
-    <div>© 2026 UAFE - Unidad de Análisis Financiero y Económico. Todos los derechos reservados.</div>
+    <div>&copy; <span th:text="${#temporals.year(#temporals.createNow())}"></span> UAFE - Unidad de Análisis Financiero
+        y Económico. Todos los derechos reservados.
+    </div>
 </footer>
 
 <!-- Puente de datos entre Thymeleaf y main.js -->

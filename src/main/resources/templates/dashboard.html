@@ -4,8 +4,13 @@
 
 <!-- Solo escribes el contenido del Main, el resto lo hereda del layout automáticamente -->
 <!-- Contenedor Principal Adaptativo de Trámites -->
-<main class="flex-grow max-w-screen-2xl w-full mx-auto p-5">
+<!--<main class="mx-auto w-full max-w-7xl overflow-hidden rounded-3xl border border-white/60 bg-white/50 shadow-[0_8px_32px_0_rgba(15,23,42,0.18)] backdrop-blur-xl p-6 sm:p-10">-->
+<main style="max-width: 88rem;"
+      class="mx-auto w-full overflow-hidden rounded-3xl border border-white/60 bg-white/50 shadow-[0_8px_32px_0_rgba(15,23,42,0.18)] backdrop-blur-xl p-6 sm:p-10">
 
+    <!--
+            class="flex-grow max-w-screen-2xl w-full mx-auto p-5"
+        -->
     <!-- Título de Sección Operativa -->
     <div class="mb-7">
         <h1 class="text-2xl font-bold text-gray-800 tracking-tight">Seleccione el Tipo de Trámite</h1>
@@ -32,11 +37,9 @@
                     <p class="text-xs sm:text-[11px] text-slate-500 mb-5 leading-relaxed">Verificación de coincidencias
                         de nombres en bases de datos de control de la unidad.</p>
                 </div>
-                <button type="button"
-                        data-modal-target="modalSolicitud"
-                        data-modal-toggle="modalSolicitud"
-                        class="group relative overflow-hidden w-full py-2.5 sm:py-2 bg-blue-600 text-white rounded-xl text-xs font-bold tracking-wide shadow-sm hover:bg-blue-700 active:bg-blue-800 transition-colors flex items-center justify-center gap-1.5"
-                        style="color: white !important;">
+                <a th:href="@{/solicitudes/homonimo}"
+                   class="group relative overflow-hidden w-full py-2.5 sm:py-2 bg-blue-600 text-white rounded-xl text-xs font-bold tracking-wide shadow-sm hover:bg-blue-700 active:bg-blue-800 transition-colors flex items-center justify-center gap-1.5"
+                   style="color: white !important;">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                          stroke="currentColor" class="w-4 h-4 relative z-10">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
@@ -44,7 +47,7 @@
 
                     <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full group-active:translate-x-full transition-transform duration-700 ease-in-out"></span>
                     <span class="relative z-10">Generar Solicitud</span>
-                </button>
+                </a>
             </div>
         </div>
 
@@ -65,9 +68,9 @@
                     <p class="text-xs sm:text-[11px] text-slate-500 mb-5 leading-relaxed">Trámite para descargo o
                         exclusión regulada de bases específicas del sistema.</p>
                 </div>
-                <button type="button"
-                        class="group relative overflow-hidden w-full py-2.5 sm:py-2 bg-orange-500 text-white rounded-xl text-xs font-bold tracking-wide shadow-sm hover:bg-orange-600 active:bg-orange-700 transition-colors flex items-center justify-center gap-1.5"
-                        style="color: white !important;">
+                <a th:href="@{/solicitudes/fallecidos}"
+                   class="group relative overflow-hidden w-full py-2.5 sm:py-2 bg-orange-500 text-white rounded-xl text-xs font-bold tracking-wide shadow-sm hover:bg-orange-600 active:bg-orange-700 transition-colors flex items-center justify-center gap-1.5"
+                   style="color: white !important;">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                          stroke="currentColor" class="w-4 h-4 relative z-10">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
@@ -75,8 +78,7 @@
 
                     <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full group-active:translate-x-full transition-transform duration-700 ease-in-out"></span>
                     <span class="relative z-10">Solicitar Exclusión</span>
-                </button>
-
+                </a>
             </div>
         </div>
 
@@ -96,9 +98,9 @@
                     <p class="text-xs sm:text-[11px] text-slate-500 mb-5 leading-relaxed">Validación e informe de datos
                         de defunción cruzados con Registro Civil.</p>
                 </div>
-                <button type="button"
-                        class="group relative overflow-hidden w-full py-2.5 sm:py-2 bg-gray-700 text-white rounded-xl text-xs font-bold tracking-wide shadow-sm hover:bg-gray-800 active:bg-gray-900 transition-colors flex items-center justify-center gap-1.5"
-                        style="color: white !important;">
+                <a th:href="@{/solicitudes/exclusion}"
+                   class="group relative overflow-hidden w-full py-2.5 sm:py-2 bg-gray-700 text-white rounded-xl text-xs font-bold tracking-wide shadow-sm hover:bg-gray-800 active:bg-gray-900 transition-colors flex items-center justify-center gap-1.5"
+                   style="color: white !important;">
                     <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
                          stroke="currentColor" class="w-4 h-4 relative z-10">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
@@ -106,7 +108,7 @@
 
                     <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full group-active:translate-x-full transition-transform duration-700 ease-in-out"></span>
                     <span class="relative z-10">Generar Solicitud</span>
-                </button>
+                </a>
 
             </div>
         </div>
@@ -139,16 +141,30 @@
                     <span class="relative z-10">Descargar Manual</span>
                 </button>
 
+                <!--<button type="button"
+                        data-modal-target="modalSolicitud"
+                        data-modal-toggle="modalSolicitud"
+                        class="group relative overflow-hidden w-full py-2.5 sm:py-2 bg-blue-600 text-white rounded-xl text-xs font-bold tracking-wide shadow-sm hover:bg-blue-700 active:bg-blue-800 transition-colors flex items-center justify-center gap-1.5"
+                        style="color: white !important;">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                         stroke="currentColor" class="w-4 h-4 relative z-10">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+                    </svg>
+
+                    <span class="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/30 to-transparent -translate-x-full group-hover:translate-x-full group-active:translate-x-full transition-transform duration-700 ease-in-out"></span>
+                    <span class="relative z-10">Generar Solicitud</span>
+                </button>-->
+
             </div>
         </div>
 
     </div>
 
 
-    <!-- Paneles de Datos e Historial Provenientes de la Base de Datos -->
+    <!--&lt;!&ndash; Paneles de Datos e Historial Provenientes de la Base de Datos &ndash;&gt;
     <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
 
-        <!-- Panel: Ficha de Sesión Activa -->
+        &lt;!&ndash; Panel: Ficha de Sesión Activa &ndash;&gt;
         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
             <h2 class="text-sm font-bold text-gray-800 mb-4 border-b border-gray-100 pb-2 tracking-tight">Ficha de Datos
                 de la Sesión</h2>
@@ -170,59 +186,23 @@
             </div>
         </div>
 
-        <!-- Panel: Roles Activos -->
+        &lt;!&ndash; Panel: Roles Activos &ndash;&gt;
         <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
             <h2 class="text-sm font-bold text-gray-800 mb-4 border-b border-gray-100 pb-2 tracking-tight">Roles Activos
                 Asignados</h2>
             <div class="flex flex-wrap gap-2">
-                <!-- Mapeo iterativo de Thymeleaf para pintar de forma estructurada los badges de roles -->
+                &lt;!&ndash; Mapeo iterativo de Thymeleaf para pintar de forma estructurada los badges de roles &ndash;&gt;
                 <span th:each="rol : ${user.rolesCodigos}" th:text="${rol}"
                       class="inline-flex px-3 py-1 bg-gray-100 text-gray-700 text-xs font-bold rounded-lg border border-gray-200 uppercase tracking-wide">
                         ROLE_CONSULTA
                     </span>
             </div>
         </div>
-    </div>
-
-    <!-- Tabla: Historial de Solicitudes Recientes (UI de la Captura original) -->
-    <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden">
-        <div class="p-6 border-b border-gray-200 flex justify-between items-center bg-gray-50/50">
-            <h2 class="text-sm font-bold text-gray-800">Historial de Solicitudes</h2>
-            <!-- Uso de funciones de conteo rápido sobre la lista para dinamizar el total de la cabecera -->
-            <span class="px-3 py-1 bg-blue-50 text-blue-700 text-xs font-bold rounded-full border border-blue-100"
-                  th:text="'Total: ' + ${#lists.size(user.rolesCodigos)} + ' registros mapeados'">
-                    Total: 0 registros
-                </span>
-        </div>
-        <div class="overflow-x-auto">
-            <table class="w-full text-left text-sm">
-                <thead class="bg-gray-50 text-gray-400 font-bold uppercase text-[10px] tracking-wider border-b border-gray-200/50">
-                <tr>
-                    <th class="px-6 py-4">N° Solicitud</th>
-                    <th class="px-6 py-4">Identificación</th>
-                    <th class="px-6 py-4">Nombres</th>
-                    <th class="px-6 py-4">Fecha</th>
-                    <th class="px-6 py-4">Tipo</th>
-                    <th class="px-6 py-4">Estado</th>
-                    <th class="px-6 py-4 text-right pr-8">Acción</th>
-                </tr>
-                </thead>
-                <tbody class="divide-y divide-gray-100">
-                <tr>
-                    <td colspan="7" class="px-6 py-14 text-center text-gray-400 bg-white">
-                        <div class="flex flex-col items-center justify-center max-w-sm mx-auto">
-                            <p class="font-bold text-gray-700 text-sm">No se encontraron registros de solicitudes
-                                anteriores.</p>
-                            <p class="text-xs text-gray-400 mt-1 leading-relaxed">Los trámites ejecutados en el sistema
-                                por su cuenta se verán reflejados en esta bitácora de auditoría.</p>
-                        </div>
-                    </td>
-                </tr>
-                </tbody>
-            </table>
-        </div>
-    </div>
-
+    </div>-->
+    
+    <!--includes pages-->
+    <div th:replace="~{dashboard/fragments/modal-reverso :: modalReverso}"></div>
+    <div th:replace="~{dashboard/fragments/tabla-solicitudes :: tablaSolicitudes}"></div>
     <div th:replace="~{dashboard/fragments/modal-solicitud-homonimo :: modalSolicitud}"></div>
 </main>
 

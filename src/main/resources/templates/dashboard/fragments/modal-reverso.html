@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html xmlns:th="http://thymeleaf.org" lang="es">
+<body>
+<div th:fragment="modalReverso"
+     id="modalReverso"
+     tabindex="-1"
+     aria-hidden="true"
+     data-modal-backdrop="static"
+     style="z-index: 50;"
+     data-auto-reset="true"
+     class="hidden overflow-y-auto overflow-x-hidden fixed inset-0 justify-center items-center w-full h-full bg-slate-900/75 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-md max-h-full animate__animated animate__zoomIn animate__faster">
+        <div class="relative rounded-3xl bg-gradient-to-b from-white via-slate-50 to-slate-100 p-6 sm:p-8 shadow-2xl border border-white/80">
+
+            <!-- Encabezado -->
+            <div class="relative flex items-center justify-center pb-4 border-b border-slate-200/80">
+                <h3 class="text-xl font-bold text-slate-900 tracking-tight">Reversar Solicitud Aprobada</h3>
+                <button type="button"
+                        aria-label="Cerrar ventana"
+                        data-modal-hide="modalReverso"
+                        onclick="resetearFormulario(document.getElementById('modalReverso'))"
+                        class="absolute right-0 rounded-full p-1.5 text-slate-400 hover:bg-slate-200/70 hover:text-slate-700 transition-colors focus:outline-none">
+                    <svg xmlns="http://w3.org" fill="none" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor"
+                         class="h-5 w-5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Formulario POST Estándar -->
+            <form id="formReverso"
+                  data-validar
+                  th:action="@{/solicitudes/reverso}"
+                  method="post"
+                  class="mt-6 space-y-5">
+
+                <!-- ID oculto de la solicitud (se llena desde el botón Reversar de la tabla) -->
+                <input type="hidden" id="reversoIdSolicitud" name="idSolicitud">
+
+                <!-- Nuevo Estado -->
+                <div class="group">
+                    <label for="nuevoEstado"
+                           class="block text-xs font-bold uppercase tracking-wider text-slate-600 transition-colors group-focus-within:text-blue-600">
+                        Nuevo Estado <span class="text-red-500">*</span>
+                    </label>
+                    <div data-caja
+                         class="mt-1.5 flex items-center rounded-xl border border-slate-300 bg-white px-3.5 shadow-sm transition-all group-focus-within:border-blue-600 group-focus-within:ring-4 group-focus-within:ring-blue-600/10">
+                        <select id="nuevoEstado" name="nuevoEstado" required
+                                data-msg-required="Seleccione el estado al que desea reversar."
+                                class="w-full border-0 bg-transparent py-2.5 text-sm text-slate-900 focus:outline-none">
+                            <option value="">-- Seleccione --</option>
+                            <option th:each="est : ${estados}"
+                                    th:if="${est.name() != 'APROBADO'}"
+                                    th:value="${est.name()}"
+                                    th:text="${est.name()}"></option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Observación obligatoria -->
+                <div class="group">
+                    <label for="reversoObservacion"
+                           class="block text-xs font-bold uppercase tracking-wider text-slate-600 transition-colors group-focus-within:text-blue-600">
+                        Motivo del Reverso <span class="text-red-500">*</span>
+                    </label>
+                    <div data-caja
+                         class="mt-1.5 flex items-start rounded-xl border border-slate-300 bg-white px-3.5 py-2.5 shadow-sm transition-all group-focus-within:border-blue-600 group-focus-within:ring-4 group-focus-within:ring-blue-600/10">
+                        <textarea id="reversoObservacion" name="observacion" rows="3"
+                                  required minlength="10" maxlength="300"
+                                  data-msg-required="El motivo del reverso es obligatorio."
+                                  data-msg-minlength="Detalle el motivo (mínimo 10 caracteres)."
+                                  placeholder="Explique la razón del reverso de la solicitud..."
+                                  class="w-full resize-none border-0 bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none"></textarea>
+                    </div>
+                </div>
+
+                <!-- Botones -->
+                <div class="mt-7 grid grid-cols-2 gap-3 pt-4 border-t border-slate-200/80">
+                    <button type="button"
+                            data-modal-hide="modalReverso"
+                            onclick="resetearFormulario(document.getElementById('modalReverso'))"
+                            class="w-full rounded-xl border border-slate-300 bg-white px-4 py-2.5 text-xs font-bold tracking-wide text-slate-700 shadow-sm hover:bg-slate-50 active:bg-slate-100 transition-colors">
+                        Cancelar
+                    </button>
+                    <button type="submit"
+                            class="group relative overflow-hidden w-full py-2.5 bg-amber-600 text-white rounded-xl text-xs font-bold tracking-wide shadow-md hover:bg-amber-700 active:bg-amber-800 transition-colors flex items-center justify-center gap-1.5">
+                        <span class="relative z-10">Confirmar Reverso</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

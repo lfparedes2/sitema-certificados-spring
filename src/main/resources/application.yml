@@ -83,7 +83,7 @@ seguridad:
     validar-caducidad: true
   2fa:
     # Cambia a 'false' para deshabilitar el código de 4 dígitos
-    habilitado: true
+    habilitado: false
 
 google:
   recaptcha:
@@ -98,3 +98,6 @@ app:
       rol-externo-codigo: EXTERNO
       estado-activo: ACTIVO
       dias-vigencia-password: 30
+  solicitudes:
+    anexos:
+      ruta-base: ${SOLICITUDES_ANEXOS_PATH:/var/uafe/solicitudes/anexos}

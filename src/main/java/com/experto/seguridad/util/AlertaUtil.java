@@ -1,6 +1,6 @@
 package com.experto.seguridad.util;
 
-import com.experto.seguridad.dto.AlertaDto;
+import com.experto.seguridad.dto.seguridad.AlertaDto;
 import org.springframework.ui.Model;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 

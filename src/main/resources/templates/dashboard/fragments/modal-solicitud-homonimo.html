@@ -1,9 +1,7 @@
 <!DOCTYPE html>
 <html xmlns:th="http://thymeleaf.org" lang="es">
 <body>
-
 <!-- Modal adaptado a Flowbite (z-40 para que el #global-loader quede siempre encima) -->
-<!-- Cambia la etiqueta de apertura de tu modal por esta -->
 <div th:fragment="modalSolicitud"
      id="modalSolicitud"
      tabindex="-1"
@@ -12,8 +10,6 @@
      style="z-index: 50;"
      data-auto-reset="true"
      class="hidden overflow-y-auto overflow-x-hidden fixed inset-0 justify-center items-center w-full h-full bg-slate-900/75 backdrop-blur-sm p-4">
-
-
     <div class="relative w-full max-w-md max-h-full animate__animated animate__zoomIn animate__faster">
         <!-- Contenedor visual idéntico al que tenías -->
         <div class="relative rounded-3xl bg-gradient-to-b from-white via-slate-50 to-slate-100 p-6 sm:p-8 shadow-2xl border border-white/80">
@@ -32,7 +28,6 @@
                     </svg>
                 </button>
             </div>
-
             <!-- Formulario -->
             <form id="formSolicitud"
                   data-validar
@@ -40,7 +35,6 @@
                   hx-post="/auth/register2"
                   hx-target="#tabla-solicitudes"
                   hx-swap="innerHTML"
-                  hx-on::after-request="if(event.detail.successful) { this.reset(); document.querySelector('[data-modal-hide=\'modalSolicitud\']').click(); }"
                   method="post"
                   hx-disabled-elt="find button[type='submit']"
                   class="mt-6 space-y-5">
@@ -96,7 +90,6 @@
                                   class="w-full resize-none border-0 bg-transparent text-sm text-slate-900 placeholder-slate-400 focus:outline-none"></textarea>
                     </div>
                 </div>
-
                 <!-- Botones -->
                 <div class="mt-7 grid grid-cols-2 gap-3 pt-4 border-t border-slate-200/80">
                     <button type="button"
@@ -120,6 +113,5 @@
         </div>
     </div>
 </div>
-
 </body>
 </html>

@@ -28,8 +28,9 @@
     <link rel="icon" th:href="@{/images/favico.png}">
     <link th:href="@{/css/style.css}" rel="stylesheet">
 </head>
-<body class="bg-gray-50 font-sans text-gray-900 antialiased" th:data-timeout="${timeoutMilisegundos}"
-      th:data-login-url="@{/auth/login(timeout=true)}">
+<body th:data-timeout="${timeoutMilisegundos}"
+      th:data-login-url="@{/auth/login(timeout=true)}"
+      class="bg-[url('https://plus.unsplash.com/premium_photo-1681487178876-a1156952ec60?q=80&w=1470&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D')] bg-cover bg-center bg-no-repeat bg-fixed min-h-screen flex flex-col font-sans antialiased m-0 p-0">
 <!-- OVERLAY DE CARGA GLOBAL -->
 <!--<div id="global-loader"
      class="htmx-indicator fixed inset-0 z-50 flex flex-col items-center justify-center bg-gray-900/75 backdrop-blur-sm">
@@ -246,15 +247,7 @@
 <!-- ========================================== -->
 <!-- CONTENIDO DINÁMICO (Inyectado por la vista)-->
 <!-- ========================================== -->
-<main class="flex-grow max-w-full w-full mx-auto p-6 animate__animated animate__fadeIn animate__repeat-1">
-    <!-- Banner Condicional de Notificación de Errores -->
-    <!--<div th:if="${errorStatus}" class="bg-red-50 border-l-4 border-red-500 p-4 rounded-xl mb-6 shadow-sm border border-red-100" role="alert">
-        <div class="flex flex-col">
-            <h3 class="text-sm font-bold text-red-900" th:text="${errorStatus}">Código Error</h3>
-            <div class="text-xs text-red-700 mt-1 font-medium" th:text="${errorMessage}">Mensaje aclaratorio del fallo de validación de Spring.</div>
-        </div>
-    </div>-->
-
+<main class="flex-grow max-w-full w-full mx-auto p-6">
     <!-- Thymeleaf reemplazará este fragmento con el bloque que envíe la página hija -->
     <th:block th:replace="${contenido}"></th:block>
 </main>
@@ -263,7 +256,9 @@
 <!-- FOOTER: Pie de página institucional        -->
 <!-- ========================================== -->
 <footer class="bg-white border-t border-gray-200 mt-auto py-4 px-6 text-center text-xs text-gray-400 font-medium">
-    <div>© 2026 UAFE - Unidad de Análisis Financiero y Económico. Todos los derechos reservados.</div>
+    <div>&copy; <span th:text="${#temporals.year(#temporals.createNow())}"></span> UAFE - Unidad de Análisis Financiero
+        y Económico. Todos los derechos reservados.
+    </div>
 </footer>
 
 <script th:src="@{/webjars/flowbite/2.5.2/dist/flowbite.min.js}"></script>

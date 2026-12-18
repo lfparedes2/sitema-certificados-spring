@@ -1,7 +1,7 @@
 package com.experto.seguridad.config;
 
-import com.experto.seguridad.service.RegistroUsuarioService;
-import com.experto.seguridad.service.UsuarioService;
+import com.experto.seguridad.service.seguridad.RegistroUsuarioService;
+import com.experto.seguridad.service.seguridad.UsuarioService;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
