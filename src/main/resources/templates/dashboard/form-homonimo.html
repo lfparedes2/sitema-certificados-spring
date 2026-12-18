@@ -26,9 +26,8 @@
         <form id="formHomonimo"
               th:action="@{/solicitudes/homonimo}"
               th:hx-post="@{/solicitudes/homonimo}"
-              hx-encoding="multipart/form-data"
               hx-swap="none"
-              hx-disabled-elt="find button[type='submit']"
+              hx-disable="#btnRegistrar"
               th:object="${solicitudForm}"
               method="post" enctype="multipart/form-data"
               class="space-y-6" data-validar>
@@ -40,7 +39,7 @@
                    class="rounded-xl border border-slate-400/50 bg-white/60 px-6 py-3.5 text-center text-sm font-bold text-slate-700 transition hover:bg-white/90 no-underline">
                     Cancelar
                 </a>
-                <button type="submit"
+                <button id="btnRegistrar" type="submit"
                         class="flex items-center justify-center gap-2 rounded-xl bg-blue-600 px-8 py-3.5 text-sm font-bold tracking-wide text-white shadow-lg shadow-blue-600/30 transition-all hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-600/30 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50">
                     <span>Registrar Solicitud</span>
                 </button>
