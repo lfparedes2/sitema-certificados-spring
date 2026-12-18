@@ -5,12 +5,9 @@
 <!-- Solo escribes el contenido del Main, el resto lo hereda del layout automáticamente -->
 <!-- Contenedor Principal Adaptativo de Trámites -->
 <!--<main class="mx-auto w-full max-w-7xl overflow-hidden rounded-3xl border border-white/60 bg-white/50 shadow-[0_8px_32px_0_rgba(15,23,42,0.18)] backdrop-blur-xl p-6 sm:p-10">-->
-<main style="max-width: 88rem;"
-      class="mx-auto w-full overflow-hidden rounded-3xl border border-white/60 bg-white/50 shadow-[0_8px_32px_0_rgba(15,23,42,0.18)] backdrop-blur-xl p-6 sm:p-10">
+<main style="max-width: 80vw; width: 100%;"
+      class="mx-auto overflow-hidden rounded-3xl border border-white/60 bg-white/50 shadow-[0_8px_32px_0_rgba(15,23,42,0.18)] backdrop-blur-xl p-6 sm:p-10">
 
-    <!--
-            class="flex-grow max-w-screen-2xl w-full mx-auto p-5"
-        -->
     <!-- Título de Sección Operativa -->
     <div class="mb-7">
         <h1 class="text-2xl font-bold text-gray-800 tracking-tight">Seleccione el Tipo de Trámite</h1>
@@ -199,7 +196,7 @@
             </div>
         </div>
     </div>-->
-    
+
     <!--includes pages-->
     <div th:replace="~{dashboard/fragments/modal-reverso :: modalReverso}"></div>
     <div th:replace="~{dashboard/fragments/tabla-solicitudes :: tablaSolicitudes}"></div>

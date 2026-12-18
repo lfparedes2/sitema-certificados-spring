@@ -55,6 +55,13 @@ public class SolicitudController {
             Model model,
             RedirectAttributes redirectAttributes
     ) {
+
+        try {
+            Thread.sleep(3000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
+
         UsuarioSessionDto userSession = (UsuarioSessionDto) session.getAttribute("USER_SESSION");
         if (userSession == null) return "redirect:/auth/login";
 

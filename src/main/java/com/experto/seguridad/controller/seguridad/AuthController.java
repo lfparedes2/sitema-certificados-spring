@@ -137,6 +137,14 @@ public class AuthController {
             @RequestParam(name = "codigo", required = false) String codigo,
             Model model) {
 
+        if (codigo != null && !codigo.isBlank()) {
+            try {
+                Thread.sleep(5000);
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+            }
+        }
+
         model.addAttribute("codigoBuscado", codigo);
         // Más adelante aquí asignarás el resultado de la búsqueda a:
         // model.addAttribute("certificado", resultado);
